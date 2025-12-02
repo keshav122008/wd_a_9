@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Insight Online Magazine</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      background: #f5f5f7;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: #292b2c;
+      color: #f4f4f4;
+      padding: 30px 0;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      letter-spacing: 4px;
+      font-weight: 900;
+    }
+    nav {
+      margin-top: 15px;
+    }
+    nav a {
+      color: #f4f4f4;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #e94e77;
+    }
+    .container {
+      max-width: 1150px;
+      margin: 35px auto 60px;
+      padding: 0 20px;
+    }
+    h2 {
+      color: #e94e77;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #e94e77;
+      padding-bottom: 8px;
+      letter-spacing: 1.5px;
+    }
+    .featured-articles {
+      display: flex;
+      gap: 22px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .featured-article {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      width: calc(50% - 11px);
+      display: flex;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .featured-article:hover {
+      transform: scale(1.05);
+    }
+    .featured-article img {
+      width: 40%;
+      object-fit: cover;
+      border-radius: 12px 0 0 12px;
+    }
+    .featured-content {
+      padding: 18px 20px;
+      width: 60%;
+    }
+    .featured-content h3 {
+      margin: 0 0 12px;
+      color: #292b2c;
+      font-size: 1.5rem;
+    }
+    .featured-content p {
+      margin: 0;
+      color: #555;
+      font-size: 1rem;
+    }
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+    .topic-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.09);
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .topic-card:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    .topic-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .topic-content {
+      padding: 15px 18px;
+      flex-grow: 1;
+    }
+    .topic-content h4 {
+      margin: 8px 0 12px;
+      color: #e94e77;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .topic-content p {
+      margin: 0;
+      color: #666;
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+    .subscription {
+      background: #e94e77;
+      color: white;
+      border-radius: 12px;
+      padding: 26px 30px;
+      max-width: 480px;
+      margin: 0 auto 40px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(233, 78, 119, 0.4);
+    }
+    .subscription h2 {
+      margin-top: 0;
+      color: #fff;
+      letter-spacing: 1.5px;
+    }
+    .subscription p {
+      font-size: 1.1rem;
+      margin: 8px 0 20px;
+    }
+    .subscription input[type="email"] {
+      padding: 14px 15px;
+      width: 75%;
+      max-width: 280px;
+      border: none;
+      border-radius: 6px 0 0 6px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .subscription button {
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      background: #222;
+      color: #fff;
+      border-radius: 0 6px 6px 0;
+      transition: background-color 0.3s ease;
+    }
+    .subscription button:hover {
+      background: #111;
+    }
+    footer {
+      background: #292b2c;
+      color: #f4f4f4;
+      text-align: center;
+      padding: 22px 0;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    @media (max-width: 720px) {
+      .featured-article {
+        flex-direction: column;
+        width: 100%;
+      }
+      .featured-article img {
+        width: 100%;
+        height: 200px;
+        border-radius: 12px 12px 0 0;
+      }
+      .featured-content {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Insight Online Magazine</h1>
+    <nav>
+      <a href="#featured">Featured</a>
+      <a href="#topics">Topics</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section id="featured" class="featured-articles">
+      <article class="featured-article">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Tech Innovations" />
+        <div class="featured-content">
+          <h3>The Future of Tech: What’s Next?</h3>
+          <p>Explore upcoming technology trends shaping the way we live and work in the next decade.</p>
+        </div>
+      </article>
+      <article class="featured-article">
+        <img src="https://images.unsplash.com/photo-1468071174046-657d9d351a40" alt="Health & Wellness" />
+        <div class="featured-content">
+          <h3>Top Tips for Mental Wellness in 2025</h3>
+          <p>Discover expert advice on maintaining mental health and achieving balance in today’s fast-paced world.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="topics">
+      <h2>Explore Topics</h2>
+      <div class="topics">
+        <div class="topic-card">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Technology" />
+          <div class="topic-content">
+            <h4>Technology</h4>
+            <p>Latest insights and news on tech innovations, gadgets, and industry updates worldwide.</p>
+          </div>
+        </div>
+        <div class="topic-card">
+          <img src="https://images.unsplash.com/photo-1710698936989-500f359c6482?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Health" />
+          <div class="topic-content">
+            <h4>Health</h4>
+            <p>From nutrition tips to wellness guides, explore articles dedicated to leading a healthy life.</p>
+          </div>
+        </div>
+        <div class="topic-card">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Travel" />
+          <div class="topic-content">
+            <h4>Travel</h4>
+            <p>Discover breathtaking destinations, travel guides, and tips for exploring the world smartly.</p>
+          </div>
+        </div>
+        <div class="topic-card">
+          <img src="https://images.unsplash.com/photo-1544597980-426873210008?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Lifestyle" />
+          <div class="topic-content">
+            <h4>Lifestyle</h4>
+            <p>Explore trends in fashion, home decor, personal growth, and everyday living inspirations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="subscribe" class="subscription">
+      <h2>Subscribe to Our Newsletter</h2>
+      <p>Stay updated with the latest articles, news, and exclusive content straight to your inbox.</p>
+      <form>
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2025 Insight Online Magazine. All rights reserved.
+  </footer>
+</body>
+</html>
